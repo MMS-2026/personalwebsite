@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maximillian Marco Sebastian · five pages</title>
+  <!-- Font & minimal style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #faf9f8;
+      color: #1e1e1e;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      width: 100%;
+    }
+
+    /* header & navigation */
+    .site-header {
+      border-bottom: 1px solid #e0dbd6;
+      background: #ffffffd8;
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem 0;
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: #1e1e1e;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #7b5e4b;
+      font-weight: 400;
+    }
+
+    .main-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 1.2rem;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #3a3a3a;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .main-nav a:hover {
+      border-bottom-color: #a78b7a;
+      color: #1e1e1e;
+    }
+
+    .main-nav a.active {
+      border-bottom-color: #7b5e4b;
+      color: #7b5e4b;
+      font-weight: 600;
+    }
+
+    /* main content */
+    main {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      color: #1e1e1e;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin: 2rem 0 1rem 0;
+      letter-spacing: -0.01em;
+      color: #2c2c2c;
+      border-left: 4px solid #a78b7a;
+      padding-left: 1rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 1.2rem 0 0.5rem 0;
+    }
+
+    .page-subtitle {
+      font-size: 1.2rem;
+      color: #5a5a5a;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+    }
+
+    /* cards / blocks */
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+      border: 1px solid #edeae6;
+      margin-bottom: 2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* blog entries */
+    .blog-entry {
+      border-bottom: 1px dashed #ddd8d2;
+      padding: 1.4rem 0;
+    }
+
+    .blog-entry:last-child {
+      border-bottom: none;
+    }
+
+    .blog-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .blog-meta {
+      font-size: 0.85rem;
+      color: #8a7f76;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .blog-excerpt {
+      color: #3d3d3d;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 0.6rem;
+      color: #7b5e4b;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .read-more:hover {
+      border-bottom-color: #7b5e4b;
+    }
+
+    /* experience & education list */
+    .exp-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f0ece8;
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .exp-company {
+      font-weight: 500;
+      color: #7b5e4b;
+    }
+
+    .exp-date {
+      font-size: 0.85rem;
+      color: #8a7f76;
+      white-space: nowrap;
+    }
+
+    .exp-desc {
+      color: #3d3d3d;
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+      padding-left: 0.2rem;
+    }
+
+    /* skills */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      background: #f0edea;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2c2c2c;
+      border: 1px solid #e0d8d0;
+    }
+
+    .skill-tag.strong {
+      background: #e5d9d2;
+      border-color: #c7b5a8;
+      font-weight: 600;
+    }
+
+    /* summary paragraph */
+    .summary-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      background: #ffffffec;
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      border: 1px solid #edeae6;
+    }
+
+    /* footer */
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8a7f76;
+      border-top: 1px solid #e0dbd6;
+      padding: 1.5rem 0;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrapper header-content">
+      <a href="/" class="logo" id="logoLink">Maximillian <span>M. Sebastian</span></a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="/summary" data-page="summary" class="active">Summary</a></li>
+          <li><a href="/education" data-page="education">Education</a></li>
+          <li><a href="/experience" data-page="experience">Experience</a></li>
+          <li><a href="/skills" data-page="skills">Skills</a></li>
+          <li><a href="/blog" data-page="blog">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper" id="app">
+    <!-- dynamic content replaced via JavaScript -->
+  </main>
+
+  <footer>
+    <div class="wrapper">
+      © 2026 Maximillian Marco Sebastian — five‑page personal site
+    </div>
+  </footer>
+  
+    <!-- Google Analytics -->
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXFDK3BG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+  <!-- PostHog Analytics -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="Gd Jd Zd Kd tv iv rv init qv Bv Av Pv Wv Oh jv Vv Mv Yv Xv tf ef if nf capture Vu getExtension zv ns Lv Nv calculateEventProperties af uf register register_once register_for_session unregister unregister_for_session df Ev hf getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Rv Fv vf identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset ff shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rf Jv createPersonProfile setInternalOrTestUser lf uv lv opt_in_capturing opt_out_capturing av has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing pf Gv debug Ph xt getPageViewId captureTraceFeedback captureTraceMetric $v".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_BmbWRXbfNxY42Ea8njEcktf8WacKgNLpmBK4Mgy4Whqy', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+  </script>
+
+  <script>
+    // ---------- PAGE DEFINITIONS ----------
+    const pages = {
+      summary: {
+        title: 'Summary',
+        subtitle: 'Professional overview & personal statement',
+        html: `
+          <h1>Maximillian Marco Sebastian</h1>
+          <p class="page-subtitle">Aspiring Data Analyst </p>
+          <div class="summary-text">
+            <p>Maximillian Marco Sebastian is an aspiring data analyst with a strong foundation in statistical analysis and data manipulation, currently completing a Data Science degree at the University of Melbourne. Proficient in Python, SQL, and the usage of data visualisation tools, with some hands-on experience in academic project. He is seeking an entry-level data analyst role to apply his analytical skills and contribute to decision-making, driven by data.</p>
+            
+          </div>
+          <h2>Quick facts</h2>
+          <div class="grid-2" style="margin-top: 0.8rem;">
+            <div class="card" style="margin-bottom:0;">
+              <h3>📍 Based in</h3>
+              <p>Bandung City, Indonesia</p>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <h3>🎯 Focus areas</h3>
+              <p>Statistical Analysis, Data Visualisation, Data Wrangling</p>
+            </div>
+          </div>
+          <h2>Contacts</h2>
+          <div class="grid-2" style="margin-top: 0.8rem;">
+            <div class="card" style="margin-bottom:0;">
+              <h3>Email</h3>
+              <a href="mailto:maxmarco20@gmail.com" id="contact-email-link">
+  maxmarco20@gmail.com
+</a>
+        <div class="card" style="margin-bottom:0;">
+              <h3>Whatsapp</h3>
+              <p>ID : <a href="https://wa.me/6281214155413" data-wa="ID" data-phone="+62 812 1415 5413">+62 812 1415 5413</a></p>
+              <p>AU : <a href="https://wa.me/61421879855" data-wa="AU" data-phone="+61 421 879 855">+61 421 879 855</a></p>
+            </div>
+          </div>
+        `
+      },
+      education: {
+        title: 'Education',
+        subtitle: 'Academic background & qualifications',
+        html: `
+          <h1>Education</h1>
+          <p class="page-subtitle">Formal degrees and executive programmes</p>
+          <div class="card">
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-role">Bachelor of Science in Data Science</span>
+                <span class="exp-date">July 2020 – July 2027</span>
+              </div>
+              <div class="exp-company">University of Melbourne</div>
+              <div class="exp-desc">Final year student. Relevant coursework include Database Systems, Machine Learning, Linear Statistical Models, Applied Data Science, and Modern Applied Statistics. Half-year gaps in 2023 and 2026.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-role">High School Diploma</span>
+                <span class="exp-date">July 2017- July 2019</span>
+              </div>
+              <div class="exp-company">St. Aloysius High School</div>
+              <div class="exp-desc">Taken the Science path since 11th Grade.</div>
+            
+          
+        `
+      },
+      experience: {
+        title: 'Experience',
+        subtitle: 'Professional history & leadership roles',
+        html: `
+          <h1>Professional Experience</h1>
+          <p class="page-subtitle">A start in a data analyst's career</p>
+          <div class="card">
+            <div class="exp-item">
+              <div class="exp-header">
+                <span class="exp-role"> Applied Data Analysis Student</span>
+                <span class="exp-date">August – October 2025</span>
+              </div>
+              <div class="exp-company">University of Melbourne</div>
+              <div class="exp-desc">Mock Industry Project. Explored various sources for real estate across Victoria, processed the data obtained, then visualised it for his team's findings and inference, which was then to be presented in front of the workshop class. Their findings can inform real estate agencies to identify suburbs with growth potential, understand how rent prices are defined, and which suburbs that renters can afford and live in. The project has improved the team's communication and management skills, with meetings that ran at least twice a week, consultations with tutors acting as supervisors, and communication within the team through chat applications.</div>
+            </div>
+            
+          
+        `
+      },
+      skills: {
+        title: 'Skills',
+        subtitle: 'Core competencies & technical expertise',
+        html: `
+          <h1>Skills & Expertise</h1>
+          <p class="page-subtitle">What Maximillian brings to the table</p>
+          <div class="card">
+
+            <h2 style="border-left-color: #c7b5a8; margin-top: 2rem;">Technical & analytical</h2>
+            <div class="skills-container">
+              <span class="skill-tag strong">Programming Languages</span>
+              <span class="skill-tag">Python (pandas, numpy, scikit-learn)</span>
+              <span class="skill-tag">SQL database language</span>
+              <span class="skill-tag strong">Data Analysis and Visualisation</span>
+              <span class="skill-tag">Tableau, Matplotlib, Seaborn</span>
+              <span class="skill-tag">Microsoft Excel (Pivot Tables, VLOOKUP)</span>
+              <span class="skill-tag strong">Databases</span>
+              <span class="skill-tag">MySQL</span>
+            </div>
+            
+            <h2 style="border-left-color: #c7b5a8; margin-top: 2rem;">Soft Skills</h2>
+            <div class="skills-container">
+              <span class="skill-tag">Analytical Thinking</span>
+              <span class="skill-tag">Problem-solving</span>
+              <span class="skill-tag">Attention to detail</span>
+              <span class="skill-tag"> Communication </span>
+              <span class="skill-tag">Teamwork</span>
+            </div>
+
+            <h2 style="border-left-color: #c7b5a8; margin-top: 2rem;">Languages</h2>
+            <div class="skills-container">
+              <span class="skill-tag">Indonesian (native)</span>
+              <span class="skill-tag">English (conversational)</span>
+              <span class="skill-tag"> Chinese (limited) </span>
+            </div>
+          </div>
+        `
+      },
+      blog: {
+        title: 'Blog',
+        subtitle: 'Updates on current activities',
+        html: `
+          <h1>Blog</h1>
+          <p class="page-subtitle">Occasional writing by Maximillian</p>
+          <div class="card">
+            <div class="blog-entry">
+              <div class="blog-title">Hello and Welcome</div>
+              <div class="blog-meta">December 17th, 2026 · <1 min read</div>
+              <div class="blog-excerpt">Welcome to my personal website, visitor, you can learn about what I have been doing in this page.</div>
+              <details>
+                  <summary>Read more -> </summary>
+                  <p> This blog is my first one for this new website, which I just created. If I have an update to share with visitors, then here is where I put it. Anyway, welcome to the blog.</p>
+                </details>
+            </div>
+          <p style="font-size: 0.95rem; color: #7b5e4b; margin-top: 0.5rem;">📬 Subscribe to the newsletter (coming soon)</p>
+        `
+      }
+    };
+
+    // ---------- RENDER LOGIC ----------
+    const app = document.getElementById('app');
+    const navLinks = document.querySelectorAll('.main-nav a[data-page]');
+
+    function renderPage(pageKey) {
+      const page = pages[pageKey];
+      if (!page) return;
+
+      // update document title and main content
+      document.title = `${page.title} · Maximillian Marco Sebastian`;
+      app.innerHTML = page.html;
+
+      // update active class on nav
+      navLinks.forEach(link => {
+        if (link.dataset.page === pageKey) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Attach PostHog event listener to the email link if present
+      const emailLink = document.getElementById('contact-email-link');
+      if (emailLink) {
+        emailLink.addEventListener('click', () => {
+          posthog.capture('contact_email_click', {
+            email: 'maxmarco20@gmail.com',
+            page: pageKey
+          });
+        });
+      }
+
+      // Attach PostHog event listeners to all WhatsApp links if present
+      const waLinks = document.querySelectorAll('a[data-wa]');
+      waLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          posthog.capture('contact_whatsapp_click', {
+            region: link.dataset.wa,
+            phone: link.dataset.phone,
+            page: pageKey
+          });
+        });
+      });
+
+      // optional: scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // attach event listeners to navigation
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const pageKey = link.dataset.page;
+        renderPage(pageKey);
+        // update URL path without reload
+        history.pushState({ page: pageKey }, '', `/${pageKey}`);
+      });
+    });
+
+    // Load page based on current path or default to summary
+    function loadInitialPage() {
+      // Strip leading slash and trailing slash from pathname
+      let path = window.location.pathname.replace(/^\/|\/$/g, '');
+      // If path is empty (root), default to summary
+      if (path === '' || path === 'index.html') {
+        path = 'summary';
+      }
+      if (pages[path]) {
+        renderPage(path);
+      } else {
+        // Unknown path — render summary but keep the URL as-is
+        renderPage('summary');
+      }
+    }
+
+    // listen for popstate (back/forward navigation)
+    window.addEventListener('popstate', (e) => {
+      if (e.state && e.state.page && pages[e.state.page]) {
+        renderPage(e.state.page);
+      } else {
+        loadInitialPage();
+      }
+    });
+
+    // logo click returns to summary
+    document.getElementById('logoLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      renderPage('summary');
+      history.pushState({ page: 'summary' }, '', '/summary');
+    });
+
+    // initial load
+    loadInitialPage();
+  </script>
+</body>
+</html>
